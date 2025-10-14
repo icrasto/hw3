@@ -7,6 +7,14 @@ all: llrec-test
 #-----------------------------------------------------
 # ADD target(s) to build your llrec-test executable
 #-----------------------------------------------------
+llrec-test: llrec.o llrec-test.o
+	$(CXX) $(CXXFLAGS) llrec.o llrec-test.o -o llrec-test
+
+llrec-test.o: llrec-test.cpp llrec.h
+	$(CXX) $(CXXFLAGS) -c llrec-test.cpp
+
+llreco: llrec.cpp llrec.h
+	$(CXX) $(CXXFLAGS) -c llrec.cpp
 
 
 clean:

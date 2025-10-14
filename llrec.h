@@ -48,6 +48,8 @@ struct Node
  *
  */
 void llpivot(Node *&head, Node *&smaller, Node *&larger, int pivot);
+// helper function
+void checkAndAdd(Node *&head, Node *&smaller, Node *&larger, int pivot);
 
 /**
  * Given a linked list pointed to by head, removes (filters out) nodes
@@ -84,7 +86,30 @@ Node* llfilter(Node* head, Comp pred)
     // Provide your implementation below
     //*********************************************
 
+    // base case:
+    if (head == NULL) {
+      return head;
+    }
 
+    // creating new list to store filtered nodes
+    // call recursive first, on way back up builds new list
+    Node* newlist = llfilter(head->next, pred);
+    
+    
+    // pred takes in an int, so pred(some int value)
+    if (pred(head->val)) {
+      // remove node
+      Node* temp = head;
+      head = head->next;
+      delete temp;
+      // returning "person after you that is still alive"
+      return newlist;
+    } else {
+      // keep node, reassign head to the new filtered list
+      head->next = newlist;
+      return head;
+    }
+    
 }
 
 #endif

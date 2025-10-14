@@ -67,8 +67,13 @@ void dealloc(Node* head)
 //   function object struct declarations
 // -----------------------------------------------
 
+// adding pred for testing filter
 
-
+struct IsEven {
+  bool operator()(int num) {
+    return (num % 2 == 0);
+  }
+};
 
 
 int main(int argc, char* argv[])
@@ -87,8 +92,24 @@ int main(int argc, char* argv[])
 
     // Test out your linked list code
 
+    Node* small = NULL;
+    Node* big = NULL;
+    int pivotnum = 9;
+    llpivot(head, small, big, pivotnum);
+    std::cout << "small should be: 8 9 6 8" << std::endl;
+    print(small);
+    std::cout << "big should be: 12 19" << std::endl;
+    print(big);
+    
 
+  // testing filter
 
+    // reset head
+    head = readList(argv[1]);
+    IsEven pred;
+    std::cout << "Printing filtered list, should be: 9 19" << std::endl;
+    Node* filteredlist = llfilter(head, pred);
+    print(filteredlist);
     
     return 0;
 
